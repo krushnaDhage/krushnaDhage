@@ -17,18 +17,28 @@
   <style>
     .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .blink { animation: cursorBlink 1.2s steps(1) infinite; }
+    .status-pulse { animation: statusPulse 2.8s ease-in-out infinite; }
+    .border-glow { animation: borderPulse 5s ease-in-out infinite; }
     @keyframes cursorBlink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes borderPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .blink { animation: none; }
+      .blink, .status-pulse, .border-glow { animation: none; }
     }
   </style>
 
   <!-- Window Shell -->
   <rect x="1" y="1" width="1098" height="490" rx="12" fill="url(#termBg)" stroke="#30363D" stroke-width="1.5" />
-  <rect x="28" y="1" width="1044" height="1.5" fill="url(#topHighlight)" />
+  <rect x="28" y="1" width="1044" height="1.5" fill="url(#topHighlight)" class="border-glow" />
 
   <!-- Title Bar -->
   <path d="M 1 13 Q 1 1 13 1 L 1087 1 Q 1099 1 1099 13 L 1099 40 L 1 40 Z" fill="#161822" />
@@ -41,6 +51,8 @@
 
   <!-- Terminal Title -->
   <text x="550" y="25" text-anchor="middle" class="mono" font-size="12" fill="#A9B1D6">krushna@wce-sangli:~/engineering-workspace — bash</text>
+  <circle cx="1028" cy="21" r="3.5" fill="#9ECE6A" class="status-pulse" />
+  <text x="1038" y="24.5" class="mono" font-size="10" fill="#9ECE6A">ONLINE</text>
 
   <!-- Left Pane: whoami + developer.json -->
   <g transform="translate(28, 66)">

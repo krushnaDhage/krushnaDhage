@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="100%" height="110" role="img" aria-labelledby="footerTitle footerDesc">
+  <title id="footerTitle">Krushna Dhage — Engineering Profile Footer</title>
+  <desc id="footerDesc">Tokyo Night animated engineering footer with design, security, and scalability focus.</desc>
+
+  <defs>
+    <linearGradient id="ftBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="50%" stop-color="#1A1B26" />
+      <stop offset="100%" stop-color="#0D1117" />
+    </linearGradient>
+    <linearGradient id="ftLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7AA2F7" stop-opacity="0" />
+      <stop offset="30%" stop-color="#7AA2F7" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#7DCFFF" stop-opacity="1" />
+      <stop offset="70%" stop-color="#BB9AF7" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#BB9AF7" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .wave-flow {
+      stroke-dasharray: 10 12;
+      animation: waveMove 12s linear infinite;
+    }
+    .dot-pulse {
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes waveMove {
+      to { stroke-dashoffset: -220; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-flow, .dot-pulse { animation: none; }
+    }
+  </style>
+
+  <rect x="1" y="1" width="1198" height="108" rx="12" fill="url(#ftBg)" stroke="#30363D" stroke-width="1.5" />
+  <rect x="40" y="1" width="1120" height="1.5" fill="url(#ftLine)" />
+
+  <!-- Subtle animated circuit baseline -->
+  <path d="M 32 82 L 320 82 L 342 68 L 858 68 L 880 82 L 1168 82" fill="none" stroke="#30363D" stroke-width="1.2" />
+  <path d="M 32 82 L 320 82 L 342 68 L 858 68 L 880 82 L 1168 82" fill="none" stroke="#7AA2F7" stroke-width="1.2" stroke-opacity="0.55" class="wave-flow" />
+
+  <circle cx="342" cy="68" r="3" fill="#7DCFFF" class="dot-pulse" />
+  <circle cx="858" cy="68" r="3" fill="#BB9AF7" class="dot-pulse" />
+
+  <text x="600" y="42" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#C0CAF5" letter-spacing="2.2">ARCHITECT  •  SECURE  •  SCALE</text>
+  <text x="600" y="96" text-anchor="middle" class="mono" font-size="10.5" fill="#A9B1D6">KRUSHNA DHAGE // JAVA BACKEND ENGINEERING • WCE SANGLI</text>
+</svg>
+

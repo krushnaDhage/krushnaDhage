@@ -2,7 +2,7 @@ name: Update GitHub Profile Analytics
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "30 0 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -13,6 +13,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-main-sync
+  cancel-in-progress: false
 
 jobs:
   update-stats:
@@ -26,21 +30,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate Tokyo Night GitHub analytics SVGs
+      - name: Generate Tokyo Night GitHub analytics SVGs and activity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python .github/scripts/generate_stats.py
 
-      - name: Commit updated SVG cards if changed
+      - name: Commit updated SVG cards and activity if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-stats.svg assets/top-languages.svg
+          git add assets/github-stats.svg assets/top-languages.svg README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh profile analytics SVGs"
+            git commit -m "chore: refresh profile analytics and recent activity"
+            git pull --rebase origin main
             git push
           else
-            echo "No analytics changes detected."
+            echo "No analytics or activity changes detected."
           fi
-

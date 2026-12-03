@@ -64,6 +64,16 @@
       stroke-dasharray: 8 10;
       animation: dashFlow 14s linear infinite;
     }
+    .packet-flow {
+      stroke-dasharray: 4 6;
+      animation: packetMove 3s linear infinite;
+    }
+    .scan-bar {
+      animation: scanSweep 6s ease-in-out infinite;
+    }
+    .node-breathe {
+      animation: nodeBreathe 4s ease-in-out infinite;
+    }
     @keyframes pulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
@@ -75,8 +85,19 @@
     @keyframes dashFlow {
       to { stroke-dashoffset: -180; }
     }
+    @keyframes packetMove {
+      to { stroke-dashoffset: -20; }
+    }
+    @keyframes scanSweep {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes nodeBreathe {
+      0%, 100% { stroke-opacity: 0.65; }
+      50% { stroke-opacity: 1; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .pulse-dot, .pulse-ring, .trace-flow { animation: none; }
+      .pulse-dot, .pulse-ring, .trace-flow, .packet-flow, .scan-bar, .node-breathe { animation: none; }
     }
   </style>
 
@@ -87,7 +108,7 @@
   <rect x="2" y="2" width="1196" height="316" rx="13" fill="url(#ambientGlowRight)" />
 
   <!-- Top & Bottom Accent Hairlines -->
-  <rect x="40" y="1" width="1120" height="2" fill="url(#accentLine)" />
+  <rect x="40" y="1" width="1120" height="2" fill="url(#accentLine)" class="scan-bar" />
   <rect x="80" y="317" width="1040" height="1.5" fill="url(#accentLine)" opacity="0.6" />
 
   <!-- Corner Brackets (Precision Engineering Frame) -->
@@ -121,19 +142,19 @@
     <circle cx="230" cy="14" r="3.2" fill="#7DCFFF" />
 
     <!-- Pipeline Nodes -->
-    <rect x="16" y="44" width="66" height="32" rx="6" fill="#0D1117" stroke="#7AA2F7" stroke-width="1.1" stroke-opacity="0.8" />
+    <rect x="16" y="44" width="66" height="32" rx="6" fill="#0D1117" stroke="#7AA2F7" stroke-width="1.2" class="node-breathe" />
     <text x="49" y="64" text-anchor="middle" class="mono" font-size="10.5" fill="#C0CAF5">API GW</text>
 
-    <line x1="82" y1="60" x2="96" y2="60" stroke="#7DCFFF" stroke-width="1.3" />
+    <line x1="82" y1="60" x2="96" y2="60" stroke="#7DCFFF" stroke-width="1.4" class="packet-flow" />
     <polygon points="94,57 100,60 94,63" fill="#7DCFFF" />
 
-    <rect x="100" y="44" width="66" height="32" rx="6" fill="#0D1117" stroke="#BB9AF7" stroke-width="1.1" stroke-opacity="0.8" />
+    <rect x="100" y="44" width="66" height="32" rx="6" fill="#0D1117" stroke="#BB9AF7" stroke-width="1.2" class="node-breathe" />
     <text x="133" y="64" text-anchor="middle" class="mono" font-size="10.5" fill="#C0CAF5">SPRING</text>
 
-    <line x1="166" y1="60" x2="180" y2="60" stroke="#9ECE6A" stroke-width="1.3" />
+    <line x1="166" y1="60" x2="180" y2="60" stroke="#9ECE6A" stroke-width="1.4" class="packet-flow" />
     <polygon points="178,57 184,60 178,63" fill="#9ECE6A" />
 
-    <rect x="184" y="44" width="50" height="32" rx="6" fill="#0D1117" stroke="#9ECE6A" stroke-width="1.1" stroke-opacity="0.8" />
+    <rect x="184" y="44" width="50" height="32" rx="6" fill="#0D1117" stroke="#9ECE6A" stroke-width="1.2" class="node-breathe" />
     <text x="209" y="64" text-anchor="middle" class="mono" font-size="10.5" fill="#C0CAF5">DATA</text>
 
     <!-- Metrics / Stack Tags inside Card -->

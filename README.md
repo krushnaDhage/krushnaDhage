@@ -120,47 +120,90 @@ active: backend-systems, dsa-java, security-labs
 
 ## Featured Engineering Projects
 
-### 1. [Banking Transaction System](https://github.com/krushnaDhage/banking-transaction-system)
-`Java 21` · `Spring Boot` · `Spring Security` · `JWT` · `MySQL` · `Swagger / OpenAPI` · `JUnit 5` · `Mockito` · `Docker Compose`
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/krushnaDhage/banking-transaction-system">Banking Transaction System</a></h3>
+      <p><strong>Stack:</strong> <code>Java 21</code> · <code>Spring Boot</code> · <code>Spring Security</code> · <code>JWT</code> · <code>MySQL</code> · <code>JUnit 5</code> · <code>Docker Compose</code></p>
+      <p>Stateless JWT banking backend powering <a href="https://github.com/krushnaDhage/banking-frontend">banking-frontend</a> via <a href="https://github.com/krushnaDhage/banking-fullstack-compose">banking-fullstack-compose</a>.</p>
+      <ul>
+        <li>BCrypt + <code>JwtAuthenticationFilter</code> with account ownership checks</li>
+        <li>Deposits, withdrawals, transfers &amp; paginated ledger history</li>
+        <li>OpenAPI/Swagger docs, Bean Validation &amp; GitHub Actions CI</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/krushnaDhage/ai-replay-attack-defense-lab">AI Replay Attack Defense Lab</a></h3>
+      <p><strong>Stack:</strong> <code>Java 21</code> · <code>Spring Boot 3.3</code> · <code>PostgreSQL 16</code> · <code>FastAPI</code> · <code>scikit-learn</code> · <code>React</code> · <code>Docker</code></p>
+      <p>Dual-tier cybersecurity lab combining protocol checks and behavioral ML for real-time replay attack defense.</p>
+      <ul>
+        <li><strong>Tier 1:</strong> Deterministic Transaction ID &amp; Nonce duplicate blocking</li>
+        <li><strong>Tier 2:</strong> FastAPI ML (Random Forest &amp; Isolation Forest) timing analysis</li>
+        <li>Automated detection, explanation &amp; mitigation pipeline</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/krushnaDhage/-online-banking-fraud-detection-system">Online Banking &amp; Fraud Detection</a></h3>
+      <p><strong>Stack:</strong> <code>Java 21</code> · <code>Spring Boot 3.5</code> · <code>React 19</code> · <code>Rule Engine</code> · <code>Audit Logs</code></p>
+      <p>Full-stack banking simulation scoring transfer risk before atomic settlement.</p>
+      <ul>
+        <li>Deterministic rule engine routes transfers by risk tier</li>
+        <li>Verification holds &amp; analyst case-review workflow</li>
+        <li>Single-transaction atomic debit/credit upon <code>APPROVED</code></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/krushnaDhage/phishguard-ai">PhishGuard AI</a></h3>
+      <p><strong>Stack:</strong> <code>Python</code> · <code>FastAPI</code> · <code>scikit-learn</code> · <code>TypeScript</code> · <code>React 18</code> · <code>Recharts</code></p>
+      <p>Defensive threat-analysis platform for passive URL and social-engineering inspection.</p>
+      <ul>
+        <li>30-feature URL extraction scored via Random Forest classifier</li>
+        <li>TF-IDF + Logistic Regression message/email analyzer</li>
+        <li>Interactive SOC threat dashboard with model telemetry</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-Secure banking backend powering [banking-frontend](https://github.com/krushnaDhage/banking-frontend) and orchestrated via [banking-fullstack-compose](https://github.com/krushnaDhage/banking-fullstack-compose) (React, Nginx, Spring Boot, MySQL).
+<details>
+<summary><strong>System Architecture Diagrams (Top 3 Backend Projects)</strong></summary>
 
-- **Security & Auth**: Stateless `JwtAuthenticationFilter` integrated into the Spring Security filter chain with BCrypt password hashing and account ownership authorization.
-- **Transactional Core**: Account creation (`SAVINGS` / `CURRENT`), deposits, withdrawals, inter-account fund transfers, insufficient balance checks, and paginated transaction history.
-- **Engineering Practices**: Jakarta Bean Validation, centralized exception handling, Swagger/OpenAPI docs, automated GitHub Actions CI, and unit testing with JUnit 5 & Mockito.
+#### 1. Banking Transaction System — Request & Security Flow
 
----
+```mermaid
+flowchart LR
+  Client["React Frontend / Nginx"] -->|"HTTP/JSON + Bearer JWT"| Filter["Spring Security + JwtAuthenticationFilter"]
+  Filter -->|"Validate Token & UserDetails"| Ctrl["REST Controllers + Bean Validation"]
+  Ctrl -->|"Ownership & Balance Checks"| Svc["Banking Service Layer"]
+  Svc -->|"Spring Data JPA / Hibernate"| DB[("MySQL Database")]
+```
 
-### 2. [AI Replay Attack Defense Lab](https://github.com/krushnaDhage/ai-replay-attack-defense-lab)
-`Java 21` · `Spring Boot 3.3` · `Spring Security` · `PostgreSQL 16` · `Python FastAPI` · `scikit-learn` · `React` · `Docker Compose`
+#### 2. AI Replay Attack Defense Lab — Dual-Tier Inspection Pipeline
 
-Educational cybersecurity laboratory combining deterministic protocol checks and behavioral machine learning to detect, explain, and mitigate API replay attacks in real time.
+```mermaid
+flowchart LR
+  Req["Incoming API Request"] --> Tier1{"Tier 1: Exact Replay? (TxID + Nonce)"}
+  Tier1 -->|"Duplicate Detected"| Block["Block Deterministically"]
+  Tier1 -->|"Fresh Nonce"| Tier2["Tier 2: FastAPI ML Service (RF + Isolation Forest)"]
+  Tier2 -->|"Normal Behavior"| Allow["Allow & Log to PostgreSQL 16"]
+  Tier2 -->|"Behavioral Anomaly"| Mitigate["Automated Mitigation & Explanation"]
+```
 
-- **Dual-Tier Inspection**: Blocks exact duplicate replays deterministically via Transaction ID & Nonce checks, while routing adaptive replays (fresh Nonce/TxID) through an ML anomaly detector.
-- **Behavioral ML Service**: Dedicated Python FastAPI microservice running Random Forest and Isolation Forest models over inter-request timing and sequence deviations.
-- **Automated Pipeline**: `Attack -> Observation -> Dual-Tier Inspection -> Explanation -> Decision -> Mitigation` running in containerized services.
+#### 3. Online Banking & Fraud Detection — Risk-Gated Settlement
 
----
+```mermaid
+flowchart LR
+  Tx["Transfer Request"] --> Engine["Deterministic Fraud Rule Engine"]
+  Engine -->|"Low Risk"| Approved["APPROVED: Atomic Debit/Credit"]
+  Engine -->|"Medium Risk"| Hold["HELD: Customer Verification Code"]
+  Engine -->|"High Risk"| Review["FLAGGED: Analyst Case Review"]
+  Hold -->|"Verified"| Approved
+  Review -->|"Analyst Approves"| Approved
+```
 
-### 3. [Online Banking & Fraud Detection System](https://github.com/krushnaDhage/-online-banking-fraud-detection-system)
-`Java 21` · `Spring Boot 3.5` · `React 19` · `Rule-Based Risk Engine` · `Audit Logging`
-
-Full-stack banking simulation modeling the trade-off between transfer speed and transaction safety.
-
-- **Deterministic Fraud Scoring**: Every transfer is evaluated by a rule engine before settlement—low-risk transfers settle immediately, medium-risk transfers require verification codes, and high-risk transfers route to analyst case review.
-- **Atomic Settlement**: Debit, credit, and status transitions execute inside a single database transaction only upon `APPROVED` status, backed by verification workflows and audit logs.
-
----
-
-### 4. [PhishGuard AI](https://github.com/krushnaDhage/phishguard-ai)
-`Python` · `FastAPI` · `scikit-learn` · `TypeScript` · `React 18` · `Recharts`
-
-Defensive cybersecurity threat-analysis platform built for passive URL and social-engineering message inspection.
-
-- **URL Threat Scanner**: Extracts 30 structural URL features (domain IP, length, obfuscation, subdomain depth, HTTPS state) scored by a Random Forest classifier.
-- **Message Analyzer**: Applies TF-IDF vectorization (unigrams/bigrams) with Logistic Regression to flag urgency, credential harvesting, and impersonation signals.
-
----
+</details>
 
 ### Additional Systems & Prototypes
 
@@ -170,6 +213,14 @@ Defensive cybersecurity threat-analysis platform built for passive URL and socia
 | **MCDM Intelligence Platform** | Decision-support engine implementing multi-criteria evaluation matrices, criteria weighting, and extensible backend modeling | `Java`, `Spring Boot`, `PostgreSQL`, `REST APIs` |
 | **Student Internship Evaluation System** | Academic workflow platform for student, faculty, and admin internship tracking, Excel data handling, and RBAC evaluation | `Spring Boot`, `React.js`, `MySQL`, `Docker` |
 | **Apna Shopy — E-Commerce Platform** | Full-stack e-commerce application with product/category management, authentication, and database-driven REST APIs | `Java`, `Spring Boot`, `Spring Security`, `React.js`, `MySQL` |
+
+---
+
+## Engineering Learning Roadmap
+
+<div align="center">
+  <img src="assets/roadmap.svg" alt="Engineering Learning Roadmap spanning Core Java, Applied Security & Containers, and Distributed Systems & Cloud" width="100%" />
+</div>
 
 ---
 
@@ -189,7 +240,7 @@ Consistent algorithmic practice tracked in **[dsa-java](https://github.com/krush
 
 ---
 
-## GitHub Analytics
+## GitHub Analytics & Contribution Activity
 
 <div align="center">
   <img src="assets/github-stats.svg" alt="GitHub Engineering Metrics for krushnaDhage" width="49%" />
@@ -201,6 +252,39 @@ Consistent algorithmic practice tracked in **[dsa-java](https://github.com/krush
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=krushnaDhage&background=0D1117&border=30363D&stroke=30363D&ring=7AA2F7&fire=7DCFFF&currStreakNum=C0CAF5&sideNums=C0CAF5&currStreakLabel=7AA2F7&sideLabels=A9B1D6&dates=565F89&border_radius=12" alt="GitHub Contribution Streak for krushnaDhage" />
 </div>
+
+### 3D Contribution Calendar
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-night-view.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="profile-3d-contrib/profile-gitblock.svg" />
+    <img src="profile-3d-contrib/profile-night-view.svg" alt="3D GitHub Contribution Calendar for krushnaDhage" width="100%" />
+  </picture>
+</div>
+
+### Contribution Snake
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krushnaDhage/krushnaDhage/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krushnaDhage/krushnaDhage/output/github-contribution-grid-snake.svg" />
+    <img src="https://raw.githubusercontent.com/krushnaDhage/krushnaDhage/output/github-contribution-grid-snake-dark.svg" alt="Contribution Grid Snake Animation for krushnaDhage" width="100%" />
+  </picture>
+</div>
+
+### Recent GitHub Activity
+
+<!--START_SECTION:activity-->
+| Date | Activity |
+| :--- | :--- |
+| `2026-12-01` | Pushed 1 commit to `main` in [krushnaDhage/dsa-java](https://github.com/krushnaDhage/dsa-java) |
+| `2026-11-29` | Pushed 1 commit to `main` in [krushnaDhage/dsa-java](https://github.com/krushnaDhage/dsa-java) |
+| `2026-11-28` | Pushed 1 commit to `main` in [krushnaDhage/dsa-java](https://github.com/krushnaDhage/dsa-java) |
+| `2026-11-27` | Pushed 1 commit to `main` in [krushnaDhage/dsa-java](https://github.com/krushnaDhage/dsa-java) |
+| `2026-11-26` | Pushed 1 commit to `main` in [krushnaDhage/dsa-java](https://github.com/krushnaDhage/dsa-java) |
+| `2026-11-25` | Pushed 1 commit to `main` in [krushnaDhage/dsa-java](https://github.com/krushnaDhage/dsa-java) |
+<!--END_SECTION:activity-->
 
 ---
 
@@ -217,9 +301,11 @@ Consistent algorithmic practice tracked in **[dsa-java](https://github.com/krush
 
 ## Connect
 
+<div align="center">
+
 Open to software engineering internships, backend engineering collaborations, and technical discussions on Java, Spring Boot, system design, and security.
 
-<div align="center">
+<br />
 
 <a href="https://www.linkedin.com/in/shrikrushna-dhage-600525312/">
   <img src="https://img.shields.io/badge/LinkedIn-Connect-1A1B26?style=for-the-badge&logo=linkedin&logoColor=7AA2F7&labelColor=0D1117" alt="Connect on LinkedIn" />
@@ -230,5 +316,9 @@ Open to software engineering internships, backend engineering collaborations, an
 <a href="https://github.com/krushnaDhage">
   <img src="https://img.shields.io/badge/GitHub-Follow_%40krushnaDhage-1A1B26?style=for-the-badge&logo=github&logoColor=C0CAF5&labelColor=0D1117" alt="Follow on GitHub" />
 </a>
+
+<br /><br />
+
+<img src="assets/footer.svg" alt="Architect, Secure, Scale — Krushna Dhage Footer" width="100%" />
 
 </div>

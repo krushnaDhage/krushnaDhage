@@ -256,14 +256,102 @@ def render_languages_svg(lang_bytes: dict[str, int], updated_str: str) -> str:
 """
 
 
+def fetch_recent_activity(username: str, limit: int = 6) -> list[str]:
+    """Fetch recent public GitHub activity lines for README injection."""
+    try:
+        events = _request_json(f"https://api.github.com/users/{username}/events/public?per_page=30")
+    except Exception:
+        return []
+
+    lines: list[str] = []
+    seen_keys: set[tuple[str, str, str]] = set()
+    for ev in events:
+        ev_type = ev.get("type", "")
+        repo_name = ev.get("repo", {}).get("name", "")
+        if not repo_name:
+            continue
+        date_str = ev.get("created_at", "")[:10]
+        repo_url = f"https://github.com/{repo_name}"
+        payload = ev.get("payload", {})
+        key = (ev_type, repo_name, date_str)
+        if key in seen_keys:
+            continue
+
+        entry: str | None = None
+        if ev_type == "PushEvent":
+            commits = payload.get("commits", [])
+            count = len(commits) if commits else payload.get("size", 1)
+            branch = str(payload.get("ref", "refs/heads/main")).split("/")[-1]
+            noun = "commit" if count == 1 else "commits"
+            entry = f"| `{date_str}` | Pushed {count} {noun} to `{branch}` in [{repo_name}]({repo_url}) |"
+        elif ev_type == "CreateEvent":
+            ref_type = payload.get("ref_type", "repository")
+            entry = f"| `{date_str}` | Created {ref_type} in [{repo_name}]({repo_url}) |"
+        elif ev_type == "PullRequestEvent":
+            action = payload.get("action", "updated")
+            pr_num = payload.get("number", "")
+            entry = f"| `{date_str}` | {action.capitalize()} PR #{pr_num} in [{repo_name}]({repo_url}) |"
+        elif ev_type == "IssuesEvent":
+            action = payload.get("action", "updated")
+            issue_num = payload.get("issue", {}).get("number", "")
+            entry = f"| `{date_str}` | {action.capitalize()} issue #{issue_num} in [{repo_name}]({repo_url}) |"
+        elif ev_type == "ReleaseEvent":
+            tag = payload.get("release", {}).get("tag_name", "release")
+            entry = f"| `{date_str}` | Published `{tag}` in [{repo_name}]({repo_url}) |"
+        elif ev_type == "ForkEvent":
+            entry = f"| `{date_str}` | Forked [{repo_name}]({repo_url}) |"
+
+        if entry:
+            seen_keys.add(key)
+            lines.append(entry)
+        if len(lines) >= limit:
+            break
+
+    return lines
+
+
+def update_readme_activity(readme_path: Path, activity_lines: list[str]) -> bool:
+    """Update the README activity section between START_SECTION/END_SECTION markers."""
+    if not readme_path.exists() or not activity_lines:
+        return False
+
+    start_marker = "<!--START_SECTION:activity-->"
+    end_marker = "<!--END_SECTION:activity-->"
+    content = readme_path.read_text(encoding="utf-8")
+    if start_marker not in content or end_marker not in content:
+        return False
+
+    before, rest = content.split(start_marker, 1)
+    _, after = rest.split(end_marker, 1)
+    table = "\n".join(
+        [
+            "",
+            "| Date | Activity |",
+            "| :--- | :--- |",
+            *activity_lines,
+            "",
+        ]
+    )
+    updated = f"{before}{start_marker}{table}{end_marker}{after}"
+    if updated == content:
+        return False
+    readme_path.write_text(updated, encoding="utf-8")
+    return True
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     stats = fetch_graphql_stats(USERNAME) or fetch_rest_stats(USERNAME)
     updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
-    (ASSETS_DIR / "github-stats.svg").write_text(render_stats_svg(stats, updated_str), encoding="utf-8")
+    stats_svg_path = ASSETS_DIR / "github-stats.svg"
+    if stats["mode"] == "graphql" or not stats_svg_path.exists() or "Yearly Contributions" not in stats_svg_path.read_text(encoding="utf-8"):
+        stats_svg_path.write_text(render_stats_svg(stats, updated_str), encoding="utf-8")
     (ASSETS_DIR / "top-languages.svg").write_text(render_languages_svg(stats["languages"], updated_str), encoding="utf-8")
-    print(f"Generated stats SVGs for {USERNAME} (mode={stats['mode']})")
+
+    activity = fetch_recent_activity(USERNAME)
+    readme_updated = update_readme_activity(ROOT_DIR / "README.md", activity)
+    print(f"Generated stats SVGs for {USERNAME} (mode={stats['mode']}, activity_updated={readme_updated})")
 
 
 if __name__ == "__main__":
