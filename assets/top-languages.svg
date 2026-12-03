@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 225" width="495" height="225" role="img" aria-label="Top Languages Across Repositories">
+  <defs>
+    <linearGradient id="langBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#1A1B26" />
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="24" y="66" width="447" height="10" rx="5" />
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  </style>
+  <rect x="1" y="1" width="493" height="223" rx="12" fill="url(#langBg)" stroke="#30363D" stroke-width="1.5" />
+  <rect x="20" y="1" width="455" height="2" fill="#BB9AF7" fill-opacity="0.7" />
+  <text x="24" y="34" class="sans" font-size="15.5" font-weight="700" fill="#C0CAF5">Language Distribution</text>
+  <text x="470" y="34" text-anchor="end" class="mono" font-size="10.5" fill="#BB9AF7">Repositories</text>
+  <line x1="24" y1="47" x2="471" y2="47" stroke="#30363D" stroke-width="1" />
+  <g clip-path="url(#barClip)">
+    <rect x="24.00" y="66" width="181.50" height="10" fill="#7AA2F7" /><rect x="205.50" y="66" width="138.11" height="10" fill="#E0AF68" /><rect x="343.61" y="66" width="76.05" height="10" fill="#7DCFFF" /><rect x="419.66" y="66" width="23.36" height="10" fill="#9ECE6A" /><rect x="443.02" y="66" width="19.24" height="10" fill="#BB9AF7" /><rect x="462.26" y="66" width="8.74" height="10" fill="#73DACA" />
+  </g>
+  <circle cx="28" cy="106" r="4.2" fill="#7AA2F7" /><text x="40" y="110" class="mono" font-size="12" fill="#C0CAF5">Java</text><text x="226" y="110" text-anchor="end" class="mono" font-size="11.5" fill="#A9B1D6">40.6%</text><circle cx="256" cy="106" r="4.2" fill="#E0AF68" /><text x="268" y="110" class="mono" font-size="12" fill="#C0CAF5">JavaScript</text><text x="454" y="110" text-anchor="end" class="mono" font-size="11.5" fill="#A9B1D6">30.9%</text><circle cx="28" cy="137" r="4.2" fill="#7DCFFF" /><text x="40" y="141" class="mono" font-size="12" fill="#C0CAF5">TypeScript</text><text x="226" y="141" text-anchor="end" class="mono" font-size="11.5" fill="#A9B1D6">17.0%</text><circle cx="256" cy="137" r="4.2" fill="#9ECE6A" /><text x="268" y="141" class="mono" font-size="12" fill="#C0CAF5">Python</text><text x="454" y="141" text-anchor="end" class="mono" font-size="11.5" fill="#A9B1D6">5.2%</text><circle cx="28" cy="168" r="4.2" fill="#BB9AF7" /><text x="40" y="172" class="mono" font-size="12" fill="#C0CAF5">C</text><text x="226" y="172" text-anchor="end" class="mono" font-size="11.5" fill="#A9B1D6">4.3%</text><circle cx="256" cy="168" r="4.2" fill="#73DACA" /><text x="268" y="172" class="mono" font-size="12" fill="#C0CAF5">CSS</text><text x="454" y="172" text-anchor="end" class="mono" font-size="11.5" fill="#A9B1D6">2.0%</text>
+  <text x="24" y="210" class="mono" font-size="9.5" fill="#565F89">Updated: 2026-12-03 UTC • Aggregated from public repos</text>
+</svg>

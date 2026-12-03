@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320" role="img" aria-labelledby="headerTitle headerDesc">
+  <title id="headerTitle">Krushna Dhage — Java Backend Developer</title>
+  <desc id="headerDesc">Custom engineering banner for Krushna Dhage featuring Backend Engineering, System Design, and Security focus in Tokyo Night aesthetic.</desc>
+
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="55%" stop-color="#131722" />
+      <stop offset="100%" stop-color="#1A1B26" />
+    </linearGradient>
+
+    <!-- Accent Gradients -->
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7AA2F7" stop-opacity="0" />
+      <stop offset="25%" stop-color="#7AA2F7" stop-opacity="0.9" />
+      <stop offset="65%" stop-color="#7DCFFF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#BB9AF7" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C0CAF5" />
+      <stop offset="65%" stop-color="#7DCFFF" />
+      <stop offset="100%" stop-color="#7AA2F7" />
+    </linearGradient>
+
+    <radialGradient id="ambientGlowLeft" cx="18%" cy="35%" r="42%">
+      <stop offset="0%" stop-color="#7AA2F7" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#7AA2F7" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="ambientGlowRight" cx="85%" cy="68%" r="40%">
+      <stop offset="0%" stop-color="#BB9AF7" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#BB9AF7" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Technical Grid Pattern -->
+    <pattern id="techGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#30363D" stroke-width="0.6" stroke-opacity="0.4" />
+      <circle cx="0" cy="0" r="0.9" fill="#7AA2F7" fill-opacity="0.25" />
+    </pattern>
+
+    <!-- Soft Glow Filter -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .pulse-dot {
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    .pulse-ring {
+      animation: ring 2.6s ease-out infinite;
+      transform-origin: 904px 58px;
+    }
+    .trace-flow {
+      stroke-dasharray: 8 10;
+      animation: dashFlow 14s linear infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    @keyframes ring {
+      0% { r: 4; opacity: 0.7; }
+      100% { r: 12; opacity: 0; }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -180; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot, .pulse-ring, .trace-flow { animation: none; }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1198" height="318" rx="14" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="316" rx="13" fill="url(#techGrid)" />
+  <rect x="2" y="2" width="1196" height="316" rx="13" fill="url(#ambientGlowLeft)" />
+  <rect x="2" y="2" width="1196" height="316" rx="13" fill="url(#ambientGlowRight)" />
+
+  <!-- Top & Bottom Accent Hairlines -->
+  <rect x="40" y="1" width="1120" height="2" fill="url(#accentLine)" />
+  <rect x="80" y="317" width="1040" height="1.5" fill="url(#accentLine)" opacity="0.6" />
+
+  <!-- Corner Brackets (Precision Engineering Frame) -->
+  <path d="M 22 38 L 22 22 L 38 22" fill="none" stroke="#7AA2F7" stroke-width="1.6" stroke-opacity="0.7" />
+  <path d="M 1162 22 L 1178 22 L 1178 38" fill="none" stroke="#7DCFFF" stroke-width="1.6" stroke-opacity="0.7" />
+  <path d="M 22 282 L 22 298 L 38 298" fill="none" stroke="#BB9AF7" stroke-width="1.6" stroke-opacity="0.7" />
+  <path d="M 1162 298 L 1178 298 L 1178 282" fill="none" stroke="#7AA2F7" stroke-width="1.6" stroke-opacity="0.7" />
+
+  <!-- Circuit-Board Traces (Right Side Architecture Motif) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 790 120 L 855 120 L 880 95 L 975 95 L 995 115 L 1130 115" stroke="#30363D" stroke-width="1.5" />
+    <path d="M 815 162 L 905 162 L 930 138 L 1045 138 L 1068 160 L 1142 160" stroke="#7AA2F7" stroke-width="1.3" stroke-opacity="0.45" class="trace-flow" />
+    <path d="M 760 205 L 870 205 L 900 232 L 1018 232 L 1042 208 L 1125 208" stroke="#30363D" stroke-width="1.5" />
+    <path d="M 845 248 L 948 248 L 970 270 L 1100 270" stroke="#7DCFFF" stroke-width="1.2" stroke-opacity="0.35" />
+
+    <!-- Circuit Nodes -->
+    <circle cx="880" cy="95" r="3" fill="#1A1B26" stroke="#7AA2F7" stroke-width="1.5" />
+    <circle cx="995" cy="115" r="3.5" fill="#7DCFFF" fill-opacity="0.8" filter="url(#softGlow)" />
+    <circle cx="930" cy="138" r="3.5" fill="#7AA2F7" filter="url(#softGlow)" />
+    <circle cx="1068" cy="160" r="3" fill="#1A1B26" stroke="#BB9AF7" stroke-width="1.5" />
+    <circle cx="900" cy="232" r="3" fill="#1A1B26" stroke="#7DCFFF" stroke-width="1.5" />
+    <circle cx="1042" cy="208" r="3.5" fill="#9ECE6A" fill-opacity="0.85" />
+  </g>
+
+  <!-- Architecture Mini Node Diagram Card (Right Side) -->
+  <g transform="translate(885, 118)">
+    <rect x="0" y="0" width="250" height="148" rx="10" fill="#1A1B26" fill-opacity="0.88" stroke="#30363D" stroke-width="1.2" />
+    <rect x="0" y="0" width="250" height="28" rx="10" fill="#161822" />
+    <line x1="0" y1="28" x2="250" y2="28" stroke="#30363D" stroke-width="1" />
+    <text x="14" y="18" class="mono" font-size="10.5" fill="#A9B1D6" letter-spacing="0.8">ARCH // CORE PIPELINE</text>
+    <circle cx="230" cy="14" r="3.2" fill="#7DCFFF" />
+
+    <!-- Pipeline Nodes -->
+    <rect x="16" y="44" width="66" height="32" rx="6" fill="#0D1117" stroke="#7AA2F7" stroke-width="1.1" stroke-opacity="0.8" />
+    <text x="49" y="64" text-anchor="middle" class="mono" font-size="10.5" fill="#C0CAF5">API GW</text>
+
+    <line x1="82" y1="60" x2="96" y2="60" stroke="#7DCFFF" stroke-width="1.3" />
+    <polygon points="94,57 100,60 94,63" fill="#7DCFFF" />
+
+    <rect x="100" y="44" width="66" height="32" rx="6" fill="#0D1117" stroke="#BB9AF7" stroke-width="1.1" stroke-opacity="0.8" />
+    <text x="133" y="64" text-anchor="middle" class="mono" font-size="10.5" fill="#C0CAF5">SPRING</text>
+
+    <line x1="166" y1="60" x2="180" y2="60" stroke="#9ECE6A" stroke-width="1.3" />
+    <polygon points="178,57 184,60 178,63" fill="#9ECE6A" />
+
+    <rect x="184" y="44" width="50" height="32" rx="6" fill="#0D1117" stroke="#9ECE6A" stroke-width="1.1" stroke-opacity="0.8" />
+    <text x="209" y="64" text-anchor="middle" class="mono" font-size="10.5" fill="#C0CAF5">DATA</text>
+
+    <!-- Metrics / Stack Tags inside Card -->
+    <line x1="16" y1="92" x2="234" y2="92" stroke="#30363D" stroke-width="0.9" stroke-dasharray="3 3" />
+    <text x="16" y="112" class="mono" font-size="10" fill="#7AA2F7">RUNTIME</text>
+    <text x="92" y="112" class="mono" font-size="10" fill="#C0CAF5">Java 21 • Spring Boot</text>
+    <text x="16" y="132" class="mono" font-size="10" fill="#7DCFFF">SECURITY</text>
+    <text x="92" y="132" class="mono" font-size="10" fill="#A9B1D6">JWT • RBAC • ACID</text>
+  </g>
+
+  <!-- System Status Pill (Top Right) -->
+  <g>
+    <rect x="885" y="40" width="252" height="36" rx="18" fill="#1A1B26" stroke="#30363D" stroke-width="1.2" />
+    <circle cx="904" cy="58" r="4" fill="#9ECE6A" fill-opacity="0.35" class="pulse-ring" />
+    <circle cx="904" cy="58" r="4" fill="#9ECE6A" filter="url(#softGlow)" class="pulse-dot" />
+    <text x="918" y="62" class="mono" font-size="10.8" font-weight="600" fill="#C0CAF5" letter-spacing="0.6">SYSTEM STATUS: BUILDING &amp; LEARNING</text>
+  </g>
+
+  <!-- Left Identity Block -->
+  <!-- Top Eyebrow Tag -->
+  <g>
+    <rect x="64" y="48" width="248" height="26" rx="6" fill="#1A1B26" stroke="#30363D" stroke-width="1" />
+    <text x="78" y="65" class="mono" font-size="11.5" fill="#7DCFFF" letter-spacing="1.2">// SOFTWARE ENGINEERING PROFILE</text>
+  </g>
+
+  <!-- Name -->
+  <text x="64" y="134" class="sans" font-size="52" font-weight="800" fill="url(#titleGrad)" letter-spacing="2.2">KRUSHNA DHAGE</text>
+
+  <!-- Primary Role -->
+  <text x="66" y="172" class="sans" font-size="22" font-weight="600" fill="#C0CAF5" letter-spacing="0.4">Java Backend Developer</text>
+
+  <!-- Domain Focus Line -->
+  <g transform="translate(66, 198)">
+    <rect x="0" y="0" width="3.5" height="22" rx="1.75" fill="#7AA2F7" />
+    <text x="14" y="16" class="mono" font-size="14.5" fill="#A9B1D6" letter-spacing="0.4">Backend Engineering  |  System Design  |  Security</text>
+  </g>
+
+  <!-- Bottom Metadata Chips -->
+  <g transform="translate(64, 246)">
+    <rect x="0" y="0" width="214" height="30" rx="6" fill="#1A1B26" stroke="#30363D" stroke-width="1" />
+    <circle cx="14" cy="15" r="3" fill="#7AA2F7" />
+    <text x="26" y="19" class="mono" font-size="11.5" fill="#C0CAF5">B.Tech IT • WCE Sangli</text>
+
+    <rect x="228" y="0" width="196" height="30" rx="6" fill="#1A1B26" stroke="#30363D" stroke-width="1" />
+    <circle cx="242" cy="15" r="3" fill="#BB9AF7" />
+    <text x="254" y="19" class="mono" font-size="11.5" fill="#C0CAF5">Spring Boot • REST APIs</text>
+
+    <rect x="438" y="0" width="206" height="30" rx="6" fill="#1A1B26" stroke="#30363D" stroke-width="1" />
+    <circle cx="452" cy="15" r="3" fill="#7DCFFF" />
+    <text x="464" y="19" class="mono" font-size="11.5" fill="#C0CAF5">PostgreSQL • Docker</text>
+  </g>
+</svg>
+
